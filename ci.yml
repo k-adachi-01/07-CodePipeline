@@ -1,0 +1,28 @@
+name: CI - Test and Lint
+
+on:
+  pull_request:
+    branches: [ main ]
+  push:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    
+    - name: Run tests
+      run: |
+        echo "✅ Running tests..."
+        # ここにテストコマンドを追加
+        # 例: npm test, pytest, go test など
+    
+    - name: Run linter
+      run: |
+        echo "🔍 Running linter..."
+        # ここにリンターコマンドを追加
+        # 例: npm run lint, flake8, golangci-lint など
+
